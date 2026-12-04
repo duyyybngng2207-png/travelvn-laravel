@@ -9,3 +9,7 @@
 /.github export-ignore
 CHANGELOG.md export-ignore
 .styleci.yml export-ignore
+
+# GitHub (linguist): không tính CSS/JS của giao diện mẫu và ảnh trong public/ vào thống kê ngôn ngữ
+# -> repo hiện đúng là dự án PHP / Blade
+public/** linguist-vendored
