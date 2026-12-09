@@ -25,11 +25,16 @@ Website đặt tour du lịch gồm **trang khách hàng** và **trang quản tr
 - **Tìm kiếm** địa điểm, quốc gia, khách sạn, bài viết, có gợi ý khi đang gõ
 - **Đặt tour / khách sạn:** chọn số đêm, **tự tính tổng tiền** (giá lấy từ database, khách không sửa được)
 - **Đánh giá:** chỉ khách **đã có đơn hoàn thành** mới viết được, và đánh giá chỉ hiện sau khi admin duyệt
+- **So sánh khách sạn:** chọn tối đa 4 khách sạn bằng nút **Compare** để xem cạnh nhau giá, số sao, điểm khách theo từng hạng mục, tiện nghi chính, cùng **ưu / nhược điểm** sinh tự động từ dữ liệu. Ô tốt nhất của mỗi dòng được tô nổi, và danh sách chọn nằm trên URL nên gửi link cho người khác được
 - **Tin tức / Blog, Liên hệ, Giới thiệu**
 
 | Chi tiết khách sạn | Đặt chỗ |
 |---|---|
 | ![Khách sạn](docs/screenshots/hotel.png) | ![Đặt chỗ](docs/screenshots/booking.png) |
+
+**So sánh khách sạn** (`/compare`)
+
+![So sánh khách sạn](docs/screenshots/compare.png)
 
 ---
 
@@ -79,10 +84,11 @@ Website đặt tour du lịch gồm **trang khách hàng** và **trang quản tr
 
 ```
 app/
-├── Http/Controllers/        # Home, Booking, Review, Blog, Search, Contact, Auth...
+├── Http/Controllers/        # Home, Booking, Review, Blog, Search, Contact, Compare, Auth...
 │   └── Admin/               # Controller trang quản trị
 ├── Http/Middleware/         # EnsureAdmin: chỉ admin mới vào được /admin
 ├── Models/                  # Eloquent model cho từng bảng
+├── Services/                # HotelComparison: gom dữ liệu và sinh ưu / nhược điểm cho trang so sánh
 └── helpers.php              # Hàm tạo URL, slug, ảnh dùng chung
 resources/views/
 ├── site/                    # Giao diện khách hàng
