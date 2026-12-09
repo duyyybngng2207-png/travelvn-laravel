@@ -11,7 +11,6 @@ Sai tài khoản -> controller đặt flashdata 'error' rồi tải lại trang 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" crossorigin="anonymous" />
     <link rel="stylesheet" href="{{ asset('assets/css/adminlte.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/css/custom.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/css/login.css') }}" />
 </head>
 <body class="bg-body-tertiary">
 
@@ -32,11 +31,11 @@ Sai tài khoản -> controller đặt flashdata 'error' rồi tải lại trang 
 @csrf
                     <div class="mb-4">
                         <input type="text" name="username" class="form-control form-control-lg"
-                               placeholder="Tên đăng nhập" required />
+                               placeholder="Tên đăng nhập" autocomplete="username" required />
                     </div>
                     <div class="mb-4">
                         <input type="password" name="password" class="form-control form-control-lg"
-                               placeholder="Nhập mật khẩu" required />
+                               placeholder="Nhập mật khẩu" autocomplete="current-password" required />
                     </div>
                     <button type="submit" class="btn btn-primary btn-lg w-100">Đăng nhập</button>
                 </form>

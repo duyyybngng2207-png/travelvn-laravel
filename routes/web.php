@@ -66,7 +66,7 @@ Route::get('logout', [AuthController::class, 'logout']);
 // ---------------- TRANG QUẢN TRỊ ----------------
 // middleware('admin'): bắt buộc đăng nhập với role = admin (app/Http/Middleware/EnsureAdmin.php)
 Route::prefix('admin')->middleware('admin')->group(function () {
-    Route::redirect('/', 'admin/places');
+    Route::redirect('/', '/admin/places');
 
     // Mẫu chung cho mỗi bảng: danh sách, form thêm (GET hiện form / POST lưu),
     // form sửa (GET / POST), xoá (chỉ POST: nút xoá nằm trong form có CSRF token)
