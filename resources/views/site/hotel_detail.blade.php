@@ -82,6 +82,7 @@ $phone_link   = preg_replace('/[^0-9+]/', '', (string) $hotel->phone);
                                 @else
                                     <div class="mt-2"><a href="{{ url('contact') }}">Contact us to book</a></div>
                                 @endif
+                                @include('site.partials.compare_button', ['hotel' => $hotel])
                                 <div class="mt-2"><a href="{{ review_url($hotel) }}">Write a review</a></div>
                             </div>
                         </div>
@@ -255,6 +256,7 @@ $oh_image  = hotel_image_url($oh, 'images/trend_1.png');
                                     <div class="col-lg-3 text-lg-right">
                                         <div class="room_button">
                                             <div class="button book_button trans_200"><a href="{{ hotel_book_url($place, $oh) }}">book<span></span><span></span><span></span></a></div>
+                                            @include('site.partials.compare_button', ['hotel' => $oh])
                                         </div>
                                     </div>
                                 </div>

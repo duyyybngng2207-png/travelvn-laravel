@@ -65,6 +65,7 @@
 								<li class="main_nav_item"><a href="{{ url('/') }}/#offers">offers</a></li>
     							<li class="main_nav_item"><a href="{{ url('news') }}">news</a></li>
 								<li class="main_nav_item"><a href="{{ url('contact') }}">contact</a></li>
+								<li class="main_nav_item"><a href="{{ url('compare') }}" class="compare_nav_link">compare <span class="compare_count"></span></a></li>
 							</ul>
 						</div>
 						<div class="content_search ml-lg-0 ml-auto">
@@ -116,6 +117,7 @@
 				<li class="menu_item"><a href="{{ url('/') }}/#offers">offers</a></li>
     			<li class="menu_item"><a href="{{ url('news') }}">news</a></li>
 				<li class="menu_item"><a href="{{ url('contact') }}">contact</a></li>
+				<li class="menu_item"><a href="{{ url('compare') }}" class="compare_nav_link">compare <span class="compare_count"></span></a></li>
 			</ul>
 		</div>
 	</div>

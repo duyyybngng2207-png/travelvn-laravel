@@ -105,6 +105,7 @@ $hotel_image  = hotel_image_url($hotel, 'images/trend_1.png');
                                     <div class="col-lg-3 text-lg-right">
                                         <div class="room_button">
                                             <div class="button book_button trans_200"><a href="{{ hotel_book_url($place, $hotel) }}">book<span></span><span></span><span></span></a></div>
+                                            @include('site.partials.compare_button', ['hotel' => $hotel])
                                             <div class="mt-2"><a href="{{ hotel_url($hotel) }}">View details</a></div>
                                         </div>
                                     </div>

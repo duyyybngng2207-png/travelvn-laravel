@@ -113,6 +113,7 @@ Copyright &copy;<script>document.write(new Date().getFullYear());</script> All r
                             <li class="footer_nav_item"><a href="{{ url('/') }}/#offers">offers</a></li>
                             <li class="footer_nav_item"><a href="{{ url('news') }}">news</a></li>
                             <li class="footer_nav_item"><a href="{{ url('contact') }}">contact</a></li>
+                            <li class="footer_nav_item"><a href="{{ url('compare') }}" class="compare_nav_link">compare</a></li>
                         </ul>
                     </div>
                 </div>
@@ -135,6 +136,8 @@ Copyright &copy;<script>document.write(new Date().getFullYear());</script> All r
 <script src="{{ asset($js) }}"></script>
 @endforeach
 <script src="{{ asset('js/site.js') }}"></script>
+{{-- Nút "Compare" + số khách sạn đang chọn trên menu (mọi trang) --}}
+<script src="{{ asset('js/compare.js') }}?v={{ @filemtime(public_path('js/compare.js')) }}"></script>
 </body>
 
 </html>

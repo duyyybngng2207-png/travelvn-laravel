@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\CompareController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ReviewController;
@@ -46,6 +47,9 @@ Route::post('review/{id}', [ReviewController::class, 'store'])->where('id', '[0-
 Route::get('news', [BlogController::class, 'index']);
 Route::get('news/page/{page}', [BlogController::class, 'index'])->where('page', '[0-9]+');
 Route::get('news/{slug}', [BlogController::class, 'detail'])->where('slug', $slug);
+
+// So sánh khách sạn: /compare?hotels=5,7,9 (tối đa 4; danh sách chọn lưu ở trình duyệt - public/js/compare.js)
+Route::get('compare', [CompareController::class, 'index']);
 
 Route::get('about', [AboutController::class, 'index']);
 Route::get('contact', [ContactController::class, 'index']);
