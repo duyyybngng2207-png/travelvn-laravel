@@ -58,7 +58,7 @@ Khách hỏi  →  AI chọn công cụ  →  server truy vấn MySQL  →  AI c
 - Mỗi thẻ có nút **View** (trang chi tiết) và **Compare** (thêm vào trang so sánh).
 - Lịch sử hội thoại lưu trong session. Giới hạn 10 tin nhắn / phút mỗi IP. AI lỗi hay hết lượt thì báo "thử lại sau", trang không bị lỗi.
 - **Đổi nhà cung cấp AI chỉ cần sửa `.env`:** Gemini (có gói miễn phí), OpenAI, hoặc model chạy trên máy bằng Ollama.
-- Có 40 test tự động (PHPUnit), giả lập API nên chạy test không tốn lượt: `php artisan test --filter=Chat`
+- Có 42 test tự động (PHPUnit), giả lập API nên chạy test không tốn lượt: `php artisan test --filter=Chat`
 
 **Cấu hình** (trong `.env`):
 
