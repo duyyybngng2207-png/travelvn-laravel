@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\CompareController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
@@ -57,6 +58,11 @@ Route::post('contact/send', [ContactController::class, 'send']);     // form li�
 
 Route::get('search', [SearchController::class, 'index']);            // trang kết quả tìm kiếm
 Route::get('search/suggest', [SearchController::class, 'suggest']);  // gợi ý khi đang gõ (AJAX, trả JSON)
+
+// Chatbot gợi ý khách sạn (AJAX, trả JSON). throttle:10,1 = tối đa 10 tin nhắn / phút mỗi IP,
+// tránh tốn hết lượt miễn phí của API AI
+Route::post('chat', [ChatController::class, 'send'])->middleware('throttle:10,1');
+Route::post('chat/reset', [ChatController::class, 'reset']);         // nút "New chat": xoá lịch sử hội thoại
 
 // ---------------- ĐĂNG NHẬP ----------------
 Route::get('login', [AuthController::class, 'showLogin']);
