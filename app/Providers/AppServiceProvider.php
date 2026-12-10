@@ -4,6 +4,9 @@ namespace App\Providers;
 
 use App\Models\Country;
 use App\Models\Post;
+use App\Services\Chat\GeminiClient;
+use App\Services\Chat\LlmClient;
+use App\Services\Chat\OpenAiCompatibleClient;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -12,7 +15,12 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        // Chatbot: chọn nhà cung cấp AI theo CHATBOT_PROVIDER (config/chatbot.php)
+        $this->app->bind(LlmClient::class, function () {
+            return config('chatbot.provider') === 'openai'
+                ? new OpenAiCompatibleClient
+                : new GeminiClient;
+        });
     }
 
     public function boot(): void
