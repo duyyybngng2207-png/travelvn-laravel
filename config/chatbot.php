@@ -13,7 +13,7 @@ return [
     'provider' => env('CHATBOT_PROVIDER', 'gemini'),
 
     // Giới hạn chung
-    'timeout' => 20,              // giây chờ API trả lời
+    'timeout' => 30,              // giây chờ API trả lời (model có bước "suy nghĩ" nên cần dư thời gian)
     'max_tool_rounds' => 3,       // số vòng AI được gọi công cụ cho 1 tin nhắn
     'history_messages' => 20,     // số tin nhắn (10 lượt hỏi - đáp) giữ trong session
     'max_message_length' => 500,  // ký tự tối đa của 1 tin nhắn khách gửi
@@ -22,6 +22,9 @@ return [
         'api_key' => env('GEMINI_API_KEY'),
         'model' => env('GEMINI_MODEL', 'gemini-3.5-flash'),
         'base_url' => 'https://generativelanguage.googleapis.com/v1beta',
+        // Mức "suy nghĩ" của model Gemini 3 (minimal / low / medium / high). low: trả lời nhanh, đủ cho việc lọc khách sạn.
+        // Để trống nếu model không hỗ trợ.
+        'thinking_level' => env('GEMINI_THINKING_LEVEL', 'low'),
     ],
 
     'openai' => [

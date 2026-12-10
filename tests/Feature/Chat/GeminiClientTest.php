@@ -48,6 +48,19 @@ class GeminiClientTest extends TestCase
         });
     }
 
+    public function test_sends_thinking_level_when_configured(): void
+    {
+        Http::fake(['*' => Http::response($this->textReply('ok'))]);
+
+        config(['chatbot.gemini.thinking_level' => 'low']);
+        (new GeminiClient)->chat('SYS', [['role' => 'user', 'content' => 'hi']], []);
+        Http::assertSent(fn (Request $r) => ($r->data()['generationConfig']['thinkingConfig']['thinkingLevel'] ?? null) === 'low');
+
+        config(['chatbot.gemini.thinking_level' => '']);
+        (new GeminiClient)->chat('SYS', [['role' => 'user', 'content' => 'hi']], []);
+        Http::assertSent(fn (Request $r) => !isset($r->data()['generationConfig']));
+    }
+
     public function test_parses_text_answer(): void
     {
         Http::fake(['*' => Http::response($this->textReply('Hello'))]);

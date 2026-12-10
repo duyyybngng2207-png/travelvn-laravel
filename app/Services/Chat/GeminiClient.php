@@ -28,6 +28,9 @@ class GeminiClient implements LlmClient
         if ($tools !== []) {
             $body['tools'] = [['functionDeclarations' => $tools]];
         }
+        if (($level = trim((string) config('chatbot.gemini.thinking_level'))) !== '') {
+            $body['generationConfig'] = ['thinkingConfig' => ['thinkingLevel' => $level]];
+        }
 
         $url = rtrim(config('chatbot.gemini.base_url'), '/') . '/models/' . config('chatbot.gemini.model') . ':generateContent';
 
