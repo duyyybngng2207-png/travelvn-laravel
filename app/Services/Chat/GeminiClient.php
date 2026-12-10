@@ -23,7 +23,7 @@ class GeminiClient implements LlmClient
     {
         $body = [
             'systemInstruction' => ['parts' => [['text' => $system]]],
-            'contents' => array_map(fn (array $m) => $this->toContent($m), $messages),
+            'contents' => $this->toContents($messages),
         ];
         if ($tools !== []) {
             $body['tools'] = [['functionDeclarations' => $tools]];
@@ -47,6 +47,27 @@ class GeminiClient implements LlmClient
         }
 
         return $this->parse($response->json() ?? []);
+    }
+
+    /**
+     * Danh sách tin nhắn -> "contents". Nhiều kết quả công cụ liền nhau (AI gọi nhiều công cụ cùng lúc)
+     * phải gộp vào MỘT content, số functionResponse bằng số functionCall của lượt trước, nếu không Gemini báo lỗi.
+     */
+    private function toContents(array $messages): array
+    {
+        $contents = [];
+        $lastWasTool = false;
+        foreach ($messages as $m) {
+            $content = $this->toContent($m);
+            if ($m['role'] === 'tool' && $lastWasTool) {
+                $contents[count($contents) - 1]['parts'][] = $content['parts'][0];
+            } else {
+                $contents[] = $content;
+            }
+            $lastWasTool = $m['role'] === 'tool';
+        }
+
+        return $contents;
     }
 
     /** Một tin nhắn dạng trung gian -> 1 phần tử "contents" của Gemini. */

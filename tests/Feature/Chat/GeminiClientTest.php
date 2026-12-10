@@ -110,6 +110,30 @@ class GeminiClientTest extends TestCase
         });
     }
 
+    public function test_parallel_tool_results_are_sent_in_one_content(): void
+    {
+        Http::fake(['*' => Http::response($this->textReply('done'))]);
+
+        (new GeminiClient)->chat('SYS', [
+            ['role' => 'user', 'content' => 'hi'],
+            ['role' => 'assistant', 'content' => null, 'tool_calls' => [
+                new ToolCall('c0', 'search_hotels', ['city' => 'Hanoi']),
+                new ToolCall('c1', 'list_destinations', []),
+            ]],
+            ['role' => 'tool', 'tool_call_id' => 'c0', 'name' => 'search_hotels', 'content' => ['hotels' => []]],
+            ['role' => 'tool', 'tool_call_id' => 'c1', 'name' => 'list_destinations', 'content' => ['destinations' => []]],
+        ], [$this->tool]);
+
+        Http::assertSent(function (Request $request) {
+            $contents = $request->data()['contents'];
+
+            return count($contents) === 3
+                && count($contents[1]['parts']) === 2
+                && count($contents[2]['parts']) === 2
+                && $contents[2]['parts'][1]['functionResponse']['name'] === 'list_destinations';
+        });
+    }
+
     public function test_429_throws_rate_limited_exception(): void
     {
         Http::fake(['*' => Http::response(['error' => 'quota'], 429)]);
