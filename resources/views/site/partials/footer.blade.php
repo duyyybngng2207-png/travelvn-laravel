@@ -138,6 +138,8 @@ Copyright &copy;<script>document.write(new Date().getFullYear());</script> All r
 <script src="{{ asset('js/site.js') }}"></script>
 {{-- Nút "Compare" + số khách sạn đang chọn trên menu (mọi trang) --}}
 <script src="{{ asset('js/compare.js') }}?v={{ @filemtime(public_path('js/compare.js')) }}"></script>
+{{-- Chatbot gợi ý khách sạn (mọi trang) --}}
+<script src="{{ asset('js/chatbot.js') }}?v={{ @filemtime(public_path('js/chatbot.js')) }}"></script>
 </body>
 
 </html>

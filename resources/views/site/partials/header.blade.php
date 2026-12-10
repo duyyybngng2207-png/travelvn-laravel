@@ -17,6 +17,8 @@
 @endforeach
 {{-- ?v=<thời gian sửa file>: sửa CSS xong trình duyệt tự tải bản mới, không dùng bản cache cũ --}}
 <link rel="stylesheet" type="text/css" href="{{ asset('styles/site_custom.css') }}?v={{ @filemtime(public_path('styles/site_custom.css')) }}">
+{{-- Khung chat gợi ý khách sạn (partial site/partials/chatbot.blade.php) --}}
+<link rel="stylesheet" type="text/css" href="{{ asset('css/chatbot.css') }}?v={{ @filemtime(public_path('css/chatbot.css')) }}">
 </head>
 
 <body>

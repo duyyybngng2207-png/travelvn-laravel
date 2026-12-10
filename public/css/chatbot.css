@@ -1,0 +1,92 @@
+/* Chatbot gợi ý khách sạn (partial site/partials/chatbot.blade.php, JS ở public/js/chatbot.js).
+ * Nút tròn cố định góc dưới bên phải, nằm trên thanh "compare" (z-index 1000) của compare.js.
+ * Màu theo giao diện chung: cam #fa9e1b -> tím #8d4fff. */
+
+#chatbot { font-family: 'Open Sans', sans-serif; }
+
+.chatbot_toggle {
+	position: fixed; right: 24px; bottom: 24px; z-index: 1002;
+	width: 58px; height: 58px; border: 0; border-radius: 50%;
+	background: linear-gradient(135deg, #fa9e1b, #8d4fff); color: #fff; font-size: 24px;
+	box-shadow: 0 6px 20px rgba(49, 18, 75, .35); cursor: pointer; transition: transform .2s;
+}
+.chatbot_toggle:hover { transform: scale(1.06); }
+
+.chatbot_panel {
+	position: fixed; right: 24px; bottom: 96px; z-index: 1002;
+	width: 370px; height: 540px; max-height: calc(100vh - 120px);
+	display: flex; flex-direction: column; background: #fff; border-radius: 14px; overflow: hidden;
+	box-shadow: 0 12px 40px rgba(49, 18, 75, .3);
+}
+.chatbot_panel[hidden] { display: none; }
+
+.chatbot_header {
+	display: flex; align-items: center; gap: 4px; padding: 14px 12px 14px 18px;
+	background: linear-gradient(to right, #fa9e1b, #8d4fff); color: #fff;
+}
+.chatbot_title { flex: 1; font-weight: 700; font-size: 15px; }
+.chatbot_header_btn { background: none; border: 0; color: #fff; font-size: 16px; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; }
+.chatbot_header_btn:hover { background: rgba(255, 255, 255, .2); }
+
+.chatbot_messages { flex: 1; overflow-y: auto; padding: 16px; background: #f7f5fb; }
+
+.chatbot_msg {
+	max-width: 85%; margin-bottom: 10px; padding: 10px 14px; border-radius: 14px;
+	font-size: 14px; line-height: 1.5; white-space: pre-line; word-wrap: break-word;
+}
+.chatbot_msg_bot { background: #fff; color: #31124b; border-bottom-left-radius: 4px; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
+.chatbot_msg_user { margin-left: auto; background: #8d4fff; color: #fff; border-bottom-right-radius: 4px; }
+.chatbot_msg_error { background: #fff3f3; color: #a12a2a; }
+
+.chatbot_suggestions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.chatbot_suggestion {
+	background: #fff; border: 1px solid #d9c9ff; color: #6b35d9; border-radius: 16px;
+	padding: 5px 12px; font-size: 13px; cursor: pointer;
+}
+.chatbot_suggestion:hover { background: #8d4fff; border-color: #8d4fff; color: #fff; }
+
+/* "đang gõ..." */
+.chatbot_typing { display: inline-flex; gap: 4px; }
+.chatbot_typing i { width: 7px; height: 7px; border-radius: 50%; background: #b9a3e8; animation: chatbot_blink 1.2s infinite; }
+.chatbot_typing i:nth-child(2) { animation-delay: .2s; }
+.chatbot_typing i:nth-child(3) { animation-delay: .4s; }
+@keyframes chatbot_blink { 0%, 80%, 100% { opacity: .3; } 40% { opacity: 1; } }
+
+/* Thẻ khách sạn */
+.chatbot_cards { margin: 0 0 12px; }
+.chatbot_card {
+	display: flex; gap: 10px; margin-bottom: 8px; padding: 8px; background: #fff; border-radius: 10px;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+}
+.chatbot_card_img { flex: 0 0 76px; height: 76px; border-radius: 8px; background: #eee center / cover no-repeat; }
+.chatbot_card_body { flex: 1; min-width: 0; }
+.chatbot_card_name { font-weight: 700; font-size: 14px; color: #31124b; line-height: 1.3; }
+.chatbot_card_meta { font-size: 12px; color: #6f6680; margin-top: 2px; }
+.chatbot_card_meta .fa-star { color: #fa9e1b; }
+.chatbot_card_price { font-weight: 700; color: #fa9e1b; }
+.chatbot_card_reason { font-size: 12px; color: #4a4257; margin-top: 3px; line-height: 1.4; }
+.chatbot_card_actions { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 12px; }
+.chatbot_card_view { color: #8d4fff; font-weight: 700; }
+.chatbot_card_view:hover { color: #6b35d9; }
+/* Nút compare dùng lại class .compare_toggle của compare.js, thu nhỏ cho vừa thẻ */
+.chatbot_card .compare_toggle {
+	background: none; border: 1px solid #d9c9ff; border-radius: 12px; color: #6b35d9;
+	padding: 2px 10px; font-size: 12px; cursor: pointer;
+}
+.chatbot_card .compare_button.active .compare_toggle { background: #8d4fff; border-color: #8d4fff; color: #fff; }
+
+.chatbot_form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #eee; background: #fff; }
+.chatbot_input {
+	flex: 1; border: 1px solid #ddd; border-radius: 20px; padding: 9px 14px; font-size: 14px; outline: none;
+}
+.chatbot_input:focus { border-color: #8d4fff; }
+.chatbot_send {
+	width: 40px; height: 40px; border: 0; border-radius: 50%; background: #8d4fff; color: #fff; cursor: pointer;
+}
+.chatbot_send:disabled, .chatbot_input:disabled { opacity: .5; cursor: default; }
+
+/* Điện thoại: khung chat toàn màn hình, nút tròn nhích lên để không che thanh compare */
+@media (max-width: 575px) {
+	.chatbot_toggle { right: 16px; bottom: 84px; }
+	.chatbot_panel { right: 0; bottom: 0; width: 100%; height: 100%; max-height: none; border-radius: 0; }
+}
