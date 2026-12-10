@@ -68,12 +68,15 @@
 .chatbot_card_actions { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 12px; }
 .chatbot_card_view { color: #8d4fff; font-weight: 700; }
 .chatbot_card_view:hover { color: #6b35d9; }
-/* Nút compare dùng lại class .compare_toggle của compare.js, thu nhỏ cho vừa thẻ */
-.chatbot_card .compare_toggle {
-	background: none; border: 1px solid #d9c9ff; border-radius: 12px; color: #6b35d9;
-	padding: 2px 10px; font-size: 12px; cursor: pointer;
+/* Nút compare dùng lại class .compare_button / .compare_toggle của compare.js.
+ * Ghi đè kiểu nút lớn của site_custom.css (viền 2px, cao 49px) cho vừa thẻ nhỏ. */
+#chatbot .chatbot_card .compare_button { display: inline-block; background: none; border: 0; margin: 0; }
+#chatbot .chatbot_card .compare_button button {
+	display: inline-block; line-height: 1.4; padding: 2px 10px; border: 1px solid #d9c9ff; border-radius: 12px;
+	background: #fff; color: #6b35d9; font-size: 11px; font-weight: 700; text-transform: uppercase;
 }
-.chatbot_card .compare_button.active .compare_toggle { background: #8d4fff; border-color: #8d4fff; color: #fff; }
+#chatbot .chatbot_card .compare_button button:hover { background: #f5f0fa; }
+#chatbot .chatbot_card .compare_button.active button { background: #fa9e1b; border-color: #fa9e1b; color: #fff; }
 
 .chatbot_form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #eee; background: #fff; }
 .chatbot_input {

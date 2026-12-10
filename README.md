@@ -4,11 +4,12 @@ Website đặt tour du lịch gồm **trang khách hàng** và **trang quản tr
 
 Đây là bản **viết lại bằng Laravel 13** của dự án [TravelVN (CodeIgniter 3)](https://github.com/duyyybngng2207-png/travelvn). Giao diện và chức năng giữ nguyên, phần code được chuyển sang cách làm chuẩn của Laravel.
 
-**Công nghệ:** PHP 8.3 · Laravel 13 · Eloquent ORM · Blade · MySQL · Bootstrap · jQuery
+**Công nghệ:** PHP 8.3 · Laravel 13 · Eloquent ORM · Blade · MySQL · Bootstrap · jQuery · Gemini API (function calling)
 
 | | |
 |---|---|
 | 🌐 **Trang khách hàng** | [Xem chức năng ↓](#-trang-khách-hàng) |
+| 🤖 **Trợ lý AI gợi ý khách sạn** | [Xem chi tiết ↓](#-trợ-lý-ai-gợi-ý-khách-sạn) |
 | 🔐 **Trang quản trị (Admin)** | [Xem chức năng ↓](#-trang-quản-trị-admin-panel) |
 | 🔄 **Chuyển từ CodeIgniter sang Laravel** | [Xem chi tiết ↓](#-chuyển-từ-codeigniter-3-sang-laravel) |
 | 🔑 **Tài khoản admin demo** | `admin` / `123456` |
@@ -35,6 +36,40 @@ Website đặt tour du lịch gồm **trang khách hàng** và **trang quản tr
 **So sánh khách sạn** (`/compare`)
 
 ![So sánh khách sạn](docs/screenshots/compare.png)
+
+---
+
+## 🤖 Trợ lý AI gợi ý khách sạn
+
+Khung chat ở góc phải mọi trang khách. Khách hỏi bằng câu bình thường (tiếng Anh, tiếng Việt...), trợ lý gợi ý **khách sạn có thật trên web** hợp với nơi đến và túi tiền, hoặc gợi ý **nên đi đâu** khi khách chưa chọn nơi.
+
+| Hỏi theo nơi đến và ngân sách | Gợi ý nơi đến theo ngân sách |
+|---|---|
+| ![Chatbot - khách sạn](docs/screenshots/chatbot.png) | ![Chatbot - nơi đến](docs/screenshots/chatbot-destinations.png) |
+
+**Cách hoạt động (function calling):**
+
+```
+Khách hỏi  →  AI chọn công cụ  →  server truy vấn MySQL  →  AI chọn 3-5 khách sạn + lý do  →  thẻ khách sạn (dữ liệu từ DB)
+```
+
+- AI không tự biết dữ liệu. Nó gọi 2 công cụ do server cung cấp: `search_hotels` (lọc theo quốc gia, thành phố, giá, số sao, tiện nghi) và `list_destinations` (các thành phố kèm khoảng giá).
+- **Chống bịa dữ liệu:** server chỉ giữ những khách sạn mà công cụ thực sự trả về. Tên, giá, số sao, ảnh trên thẻ đều lấy từ database, không lấy từ chữ AI viết.
+- Mỗi thẻ có nút **View** (trang chi tiết) và **Compare** (thêm vào trang so sánh).
+- Lịch sử hội thoại lưu trong session. Giới hạn 10 tin nhắn / phút mỗi IP. AI lỗi hay hết lượt thì báo "thử lại sau", trang không bị lỗi.
+- **Đổi nhà cung cấp AI chỉ cần sửa `.env`:** Gemini (có gói miễn phí), OpenAI, hoặc model chạy trên máy bằng Ollama.
+- Có 40 test tự động (PHPUnit), giả lập API nên chạy test không tốn lượt: `php artisan test --filter=Chat`
+
+**Cấu hình** (trong `.env`):
+
+| Biến | Ý nghĩa |
+|---|---|
+| `CHATBOT_PROVIDER` | `gemini` (mặc định) hoặc `openai` |
+| `GEMINI_API_KEY` | Key miễn phí lấy ở [Google AI Studio](https://aistudio.google.com) → **Get API key** |
+| `GEMINI_MODEL` | Mặc định `gemini-3.5-flash-lite` (nhanh, hạn mức gói free cao hơn bản flash) |
+| `OPENAI_BASE_URL`, `OPENAI_API_KEY`, `OPENAI_MODEL` | Dùng OpenAI, hoặc Ollama: `OPENAI_BASE_URL=http://localhost:11434/v1`, để trống key |
+
+Chưa có key thì khung chat vẫn hiện và báo "chưa cấu hình", các trang khác chạy bình thường.
 
 ---
 
@@ -89,10 +124,12 @@ app/
 ├── Http/Middleware/         # EnsureAdmin: chỉ admin mới vào được /admin
 ├── Models/                  # Eloquent model cho từng bảng
 ├── Services/                # HotelComparison: gom dữ liệu và sinh ưu / nhược điểm cho trang so sánh
+│   └── Chat/                # Trợ lý AI: client Gemini / OpenAI, công cụ truy vấn khách sạn, ChatAssistant
 └── helpers.php              # Hàm tạo URL, slug, ảnh dùng chung
 resources/views/
 ├── site/                    # Giao diện khách hàng
 └── admin/                   # Giao diện quản trị
+resources/prompts/           # System prompt của trợ lý AI
 routes/web.php               # Toàn bộ đường dẫn, giữ nguyên URL của bản cũ
 database/travel_hn.sql       # Database đầy đủ + dữ liệu mẫu
 ```
@@ -114,7 +151,8 @@ php artisan key:generate
 
 3. File `.env` đã đặt sẵn database `travel_hn`, user `root`, mật khẩu rỗng. Máy dùng thông tin khác thì sửa các dòng `DB_` trong `.env`.
 4. Tạo database tên `travel_hn`, rồi import file `database/travel_hn.sql`
-5. Chạy `php artisan serve` rồi mở trình duyệt:
+5. (Tuỳ chọn) Bật trợ lý AI: dán key Gemini miễn phí vào dòng `GEMINI_API_KEY=` trong `.env`
+6. Chạy `php artisan serve` rồi mở trình duyệt:
    - Trang khách hàng: `http://127.0.0.1:8000`
    - Trang admin: `http://127.0.0.1:8000/login` → `admin` / `123456`
 
